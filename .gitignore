@@ -1,0 +1,6 @@
+.venv/
+.deps/
+artifacts/
+__pycache__/
+*.py[cod]
+.env

@@ -1,0 +1,5 @@
+PyMuPDF>=1.24
+Pillow>=10.0
+pytesseract>=0.3
+google-genai>=1.0
+streamlit>=1.40

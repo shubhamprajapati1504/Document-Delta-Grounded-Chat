@@ -1,0 +1,9 @@
+{
+  "pair": "native",
+  "expected_change_types": ["modified", "modified", "added"],
+  "qa": [
+    {"question": "What changed near pump P-101?", "must_contain": "6 in", "required_citation_prefix": "[DELTA:"},
+    {"question": "What is the revised design pressure?", "must_contain": "12 bar", "required_citation_prefix": "[PID:revised"}
+  ],
+  "known_failure": "OCR can still misread faint, rotated, handwritten, or low-resolution drawing annotations."
+}

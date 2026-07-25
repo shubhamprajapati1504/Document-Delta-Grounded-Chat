@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-delta-chat"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["PyMuPDF>=1.24", "Pillow>=10.0", "pytesseract>=0.3", "google-genai>=1.0", "streamlit>=1.40"]
+
+[tool.setuptools]
+packages = ["src", "src.canonical", "src.ingest", "src.delta", "src.chat", "src.markup", "src.observability", "eval"]
