@@ -65,6 +65,18 @@ $env:GEMINI_API_KEY = 'your-key'
 python -m src.cli chat --base data/samples/native/rev-a.pdf --revised data/samples/native/rev-b.pdf --out artifacts/gemini-demo --llm
 ```
 
+## Deploy to Streamlit Community Cloud
+
+The browser UI can be hosted directly from a GitHub repository. `requirements.txt` declares Python packages and `packages.txt` installs Tesseract for the scanned-PDF OCR path.
+
+1. Push this repository to GitHub. Never commit `.env`, `.streamlit/secrets.toml`, or API keys.
+2. Go to [share.streamlit.io](https://share.streamlit.io), sign in, and select **Create app**.
+3. Choose the repository and branch, set the entrypoint file to `app.py`, then select **Deploy**.
+4. Leave secrets empty for the free deterministic grounded chat mode. If you want optional Gemini wording, add `GEMINI_API_KEY = "..."` in the platform's secrets settings—never in the repository.
+5. Share the resulting `streamlit.app` URL. Future pushes to the chosen branch redeploy the app.
+
+For a public demo, use only synthetic/non-sensitive documents. Uploaded files are processed in the running app session; this prototype does not provide authentication, durable storage, or enterprise data controls.
+
 Useful questions for the richer sample include:
 
 - `What changed in the design conditions?`
@@ -171,5 +183,3 @@ src/
 eval/              Labels, metrics, and runnable scorecard
 data/samples/      Synthetic document pairs and provenance
 ```
-
-For a 2–4 minute screen-recording script, see [DEMO.md](DEMO.md).
